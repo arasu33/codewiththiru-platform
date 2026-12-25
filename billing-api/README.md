@@ -14,7 +14,7 @@ Pure contract module with zero dependencies on Google Play Billing Client. Featu
 
 ```kotlin
 dependencies {
-    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.0"))
+    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.1"))
     implementation("com.codewiththiru.platform:billing-api")
 }
 ```

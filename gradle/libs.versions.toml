@@ -30,7 +30,7 @@ androidxStartup = "1.2.0"
 # Static Analysis & Tooling
 detekt = "1.23.8"
 ktlint = "14.2.0"
-dokka = "1.9.20"
+dokka = "2.3.0"
 dependencyAnalysis = "3.21.0"
 binaryCompatibilityValidator = "0.18.2"
 roborazzi = "1.12.0"

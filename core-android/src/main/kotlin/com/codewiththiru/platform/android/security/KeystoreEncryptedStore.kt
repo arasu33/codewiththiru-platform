@@ -25,13 +25,35 @@ class KeystoreEncryptedStore(
     private val prefsName: String,
     private val keyAlias: String = "cwt_aes256_gcm_$prefsName",
     private val keyProvider: (() -> SecretKey)? = null,
+    private val migrateLegacyEncryptedPrefs: Boolean = true,
 ) {
     private val appContext: Context = context.applicationContext ?: context
     private val keyLock = Any()
+    private val storagePrefsName: String = if (migrateLegacyEncryptedPrefs) "${prefsName}_v2" else prefsName
 
-    private val prefs: SharedPreferences by lazy {
-        appContext.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
+    @Volatile
+    private var migrationAttempted: Boolean = false
+
+    private val rawPrefs: SharedPreferences by lazy {
+        appContext.getSharedPreferences(storagePrefsName, Context.MODE_PRIVATE)
     }
+
+    private val prefs: SharedPreferences
+        get() {
+            if (migrateLegacyEncryptedPrefs && !migrationAttempted) {
+                synchronized(keyLock) {
+                    if (!migrationAttempted) {
+                        migrationAttempted = true
+                        EncryptedPrefsMigration.migrateIfNeeded(
+                            context = appContext,
+                            legacyPrefsName = prefsName,
+                            target = this,
+                        )
+                    }
+                }
+            }
+            return rawPrefs
+        }
 
     private fun resolveSecretKey(): SecretKey =
         keyProvider?.invoke() ?: synchronized(keyLock) {
