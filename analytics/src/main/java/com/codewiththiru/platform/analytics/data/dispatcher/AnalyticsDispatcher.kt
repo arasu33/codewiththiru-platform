@@ -5,11 +5,14 @@ import com.codewiththiru.platform.analytics.api.AnalyticsProvider
 import com.codewiththiru.platform.analytics.config.AnalyticsBatchConfig
 import com.codewiththiru.platform.analytics.data.queue.AnalyticsQueue
 import com.codewiththiru.platform.analytics.domain.event.AnalyticsEvent
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Periodically flushes queued events to the [AnalyticsProvider].
@@ -21,8 +24,12 @@ internal class AnalyticsDispatcher(
     private val scope: CoroutineScope,
     private val deadLetterQueue: AnalyticsQueue? = null,
 ) {
+    private val flushMutex = Mutex()
+
+    @Volatile
     private var job: Job? = null
     private var consecutiveFailures = 0
+    private var nextRetryTimeMs = 0L
 
     /** Starts the periodic dispatch loop. */
     @Suppress("MagicNumber")
@@ -32,7 +39,9 @@ internal class AnalyticsDispatcher(
             scope.launch {
                 while (isActive) {
                     delay(config.flushIntervalMinutes * 60 * 1000L)
-                    flush()
+                    if (System.currentTimeMillis() >= nextRetryTimeMs) {
+                        flush()
+                    }
                 }
             }
     }
@@ -45,27 +54,26 @@ internal class AnalyticsDispatcher(
 
     /** Forces an immediate flush of the queue. */
     @Suppress("TooGenericExceptionCaught", "NestedBlockDepth", "MagicNumber", "ThrowsCount")
-    internal suspend fun flush() {
-        try {
-            var dispatched = 0
-            while (true) {
-                val batchSize = processNextBatch()
-                if (batchSize == -1) break
-                dispatched += batchSize
-                // Yield to prevent monopolizing thread if queue is massive
-                kotlinx.coroutines.yield()
+    internal suspend fun flush() =
+        flushMutex.withLock {
+            try {
+                var dispatched = 0
+                while (true) {
+                    val batchSize = processNextBatch()
+                    if (batchSize == -1) break
+                    dispatched += batchSize
+                    // Yield to prevent monopolizing thread if queue is massive
+                    kotlinx.coroutines.yield()
+                }
+                if (dispatched > 0) {
+                    Log.d("AnalyticsDispatcher", "Flushed $dispatched events")
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("AnalyticsDispatcher", "Error during flush", e)
             }
-            if (dispatched > 0) {
-                Log.d("AnalyticsDispatcher", "Flushed $dispatched events")
-            }
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            throw e
-        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Log.e("AnalyticsDispatcher", "Error during flush", e)
         }
-    }
 
     @Suppress("TooGenericExceptionCaught", "ReturnCount", "ThrowsCount")
     private suspend fun processNextBatch(): Int {
@@ -77,6 +85,7 @@ internal class AnalyticsDispatcher(
         if (success) {
             queue.remove(batch)
             consecutiveFailures = 0
+            nextRetryTimeMs = 0L
             return batch.size
         }
 
@@ -90,9 +99,7 @@ internal class AnalyticsDispatcher(
             batch.forEach { event -> dispatchEvent(event) }
             provider.flush()
             true
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            throw e
-        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+        } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             Log.e("AnalyticsDispatcher", "Provider failed during dispatch. Entering backoff.", e)
@@ -122,8 +129,11 @@ internal class AnalyticsDispatcher(
             batch.forEach { deadLetterQueue.enqueue(it) }
             queue.remove(batch)
             consecutiveFailures = 0
+            nextRetryTimeMs = 0L
         } else {
-            val backoffMinutes = (1 shl (consecutiveFailures - 1)).coerceAtMost(15)
+            val shift = (consecutiveFailures - 1).coerceIn(0, 4)
+            val backoffMinutes = (1 shl shift).coerceAtMost(15)
+            nextRetryTimeMs = System.currentTimeMillis() + backoffMinutes * 60_000L
             Log.w("AnalyticsDispatcher", "Backing off for $backoffMinutes minutes")
         }
     }

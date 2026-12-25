@@ -46,8 +46,6 @@ class DeepMergeConflictResolver : ConflictResolver {
             deepMerge(secondary, primary).toString()
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
-        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-            throw e
         } catch (e: Exception) {
             // If JSON parsing fails, fallback to simple string replacement
             if (localTimestampMs >= remoteTimestampMs) localJson else remoteJson

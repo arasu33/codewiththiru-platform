@@ -1,43 +1,33 @@
 package com.codewiththiru.platform.coupons.data.local
 
 import android.content.Context
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
+import com.codewiththiru.platform.android.security.KeystoreEncryptedStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class EncryptedCouponStorageProvider(
-    private val context: Context,
+    context: Context,
 ) : CouponStorageProvider {
-    private val masterKey by lazy {
-        MasterKey
-            .Builder(context)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
-    }
-
-    private val sharedPreferences by lazy {
-        EncryptedSharedPreferences.create(
-            context,
-            "encrypted_coupons_prefs",
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-        )
-    }
+    private val store = KeystoreEncryptedStore(context, prefsName = PREFS_NAME)
 
     override suspend fun save(
         key: String,
         data: String,
-    ) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        sharedPreferences.edit().putString(key, data).apply()
+    ) = withContext(Dispatchers.IO) {
+        store.putString(key, data)
     }
 
     override suspend fun read(key: String): String? =
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            sharedPreferences.getString(key, null)
+        withContext(Dispatchers.IO) {
+            store.getString(key, null)
         }
 
     override suspend fun clear() =
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            sharedPreferences.edit().clear().apply()
+        withContext(Dispatchers.IO) {
+            store.clear()
         }
+
+    companion object {
+        private const val PREFS_NAME = "encrypted_coupons_prefs"
+    }
 }

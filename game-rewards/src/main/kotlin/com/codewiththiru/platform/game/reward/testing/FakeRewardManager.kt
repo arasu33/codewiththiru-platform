@@ -12,31 +12,30 @@ class FakeRewardManager : RewardManager {
     private val balances = mutableMapOf<RewardType, Long>()
     private val balanceFlows = mutableMapOf<RewardType, MutableStateFlow<RewardBalance>>()
     private val inventory = mutableSetOf<String>()
+    private val processedIdempotencyKeys = mutableSetOf<String>()
 
     override suspend fun grantReward(
         reward: RewardDefinition,
         idempotencyKey: String,
     ): Boolean {
-        val current = balances[reward.type] ?: 0L
-        balances[reward.type] = current + reward.amount
-
-        val newBalance = RewardBalance(reward.type, balances[reward.type]!!)
-        if (!balanceFlows.containsKey(reward.type)) {
-            balanceFlows[reward.type] = MutableStateFlow(newBalance)
-        } else {
-            balanceFlows[reward.type]!!.value = newBalance
+        if (!processedIdempotencyKeys.add(idempotencyKey)) {
+            return false
         }
+        val updatedAmount = (balances[reward.type] ?: 0L) + reward.amount
+        balances[reward.type] = updatedAmount
+
+        val newBalance = RewardBalance(reward.type, updatedAmount)
+        val flow = balanceFlows.getOrPut(reward.type) { MutableStateFlow(newBalance) }
+        flow.value = newBalance
         return true
     }
 
     override suspend fun getBalance(type: RewardType): RewardBalance = RewardBalance(type, balances[type] ?: 0L)
 
-    override fun observeBalance(type: RewardType): StateFlow<RewardBalance> {
-        if (!balanceFlows.containsKey(type)) {
-            balanceFlows[type] = MutableStateFlow(RewardBalance(type, balances[type] ?: 0L))
-        }
-        return balanceFlows[type]!!.asStateFlow()
-    }
+    override fun observeBalance(type: RewardType): StateFlow<RewardBalance> =
+        balanceFlows
+            .getOrPut(type) { MutableStateFlow(RewardBalance(type, balances[type] ?: 0L)) }
+            .asStateFlow()
 
     override suspend fun hasInventoryItem(itemId: String): Boolean = inventory.contains(itemId)
 

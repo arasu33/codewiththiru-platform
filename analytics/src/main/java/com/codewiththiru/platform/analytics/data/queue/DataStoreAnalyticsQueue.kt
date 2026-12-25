@@ -46,8 +46,6 @@ internal class DataStoreAnalyticsQueue(
             }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
-        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-            throw e
         } catch (e: Exception) {
             Log.e("DataStoreAnalyticsQueue", "Corruption detected during read", e)
             mutableListOf()
@@ -80,8 +78,6 @@ internal class DataStoreAnalyticsQueue(
                 prefs[queueKey] = json.encodeToString(list)
             }
         } catch (e: kotlinx.coroutines.CancellationException) {
-            throw e
-        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
             throw e
         } catch (e: Exception) {
             Log.e("DataStoreAnalyticsQueue", "Error during enqueue", e)
@@ -145,8 +141,6 @@ internal class DataStoreAnalyticsQueue(
             }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
-        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-            throw e
         } catch (e: Exception) {
             Log.e("DataStoreAnalyticsQueue", "Error during remove", e)
         }
@@ -156,8 +150,6 @@ internal class DataStoreAnalyticsQueue(
         try {
             dataStore.edit { it.remove(queueKey) }
         } catch (e: kotlinx.coroutines.CancellationException) {
-            throw e
-        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
             throw e
         } catch (e: Exception) {
             Log.e("DataStoreAnalyticsQueue", "Error during clear", e)

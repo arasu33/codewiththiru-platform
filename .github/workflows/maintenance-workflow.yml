@@ -4,9 +4,12 @@ on:
   push:
     branches: [ 'release/**' ]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
-  contents: write
-  packages: write
+  contents: read
 
 jobs:
   # ── Job 1: Lint & Static Analysis (parallel) ──────────────────────────

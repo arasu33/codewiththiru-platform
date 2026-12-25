@@ -16,11 +16,11 @@ import kotlin.coroutines.resume
  * Supports EEA, UK, and GDPR requirements.
  */
 class UMPConsentManager(
-    private val context: Context,
-    private val activityProvider: () -> Activity? // Required for displaying forms
+    context: Context,
+    private val activityProvider: () -> Activity?, // Required for displaying forms
 ) : ConsentManager {
-
-    private val consentInformation: ConsentInformation = UserMessagingPlatform.getConsentInformation(context)
+    private val appContext = context.applicationContext ?: context
+    private val consentInformation: ConsentInformation = UserMessagingPlatform.getConsentInformation(appContext)
 
     private val _consentState = MutableStateFlow(ConsentState.Unknown)
     override val consentState: StateFlow<ConsentState> = _consentState.asStateFlow()
@@ -30,13 +30,13 @@ class UMPConsentManager(
 
         val activity = activityProvider() ?: return // Can't request without activity
 
-        suspendCancellableCoroutine { continuation ->
+        suspendCancellableCoroutine<Unit> { continuation ->
             consentInformation.requestConsentInfoUpdate(
                 activity,
                 params,
                 {
                     UserMessagingPlatform.loadAndShowConsentFormIfRequired(
-                        activity
+                        activity,
                     ) { loadAndShowError ->
                         if (loadAndShowError != null) {
                             // Consent gathering failed
@@ -44,13 +44,17 @@ class UMPConsentManager(
                         } else {
                             updateConsentState()
                         }
+                        if (continuation.isActive) {
+                            continuation.resume(Unit)
+                        }
+                    }
+                },
+                {
+                    _consentState.value = ConsentState.Unknown
+                    if (continuation.isActive) {
                         continuation.resume(Unit)
                     }
                 },
-                { requestConsentError ->
-                    _consentState.value = ConsentState.Unknown
-                    continuation.resume(Unit)
-                }
             )
         }
     }

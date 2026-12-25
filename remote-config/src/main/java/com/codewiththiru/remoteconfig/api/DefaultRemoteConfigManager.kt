@@ -7,12 +7,16 @@ import com.codewiththiru.remoteconfig.provider.RemoteConfigProvider
 import com.codewiththiru.remoteconfig.security.KillSwitchManager
 import com.codewiththiru.remoteconfig.security.RemoteConfigSecurityValidator
 import com.codewiththiru.remoteconfig.state.RemoteConfigState
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.launch
 
 class DefaultRemoteConfigManager(
     private val memoryCache: RemoteConfigCache,
@@ -20,8 +24,25 @@ class DefaultRemoteConfigManager(
     private val compositeProvider: RemoteConfigProvider,
     private val securityValidator: RemoteConfigSecurityValidator,
     private val killSwitchManager: KillSwitchManager,
-    private val analyticsProvider: RemoteConfigAnalyticsProvider
+    private val analyticsProvider: RemoteConfigAnalyticsProvider,
+    private val backgroundScope: CoroutineScope,
 ) : RemoteConfigManager {
+    constructor(
+        memoryCache: RemoteConfigCache,
+        dataStoreCache: RemoteConfigCache,
+        compositeProvider: RemoteConfigProvider,
+        securityValidator: RemoteConfigSecurityValidator,
+        killSwitchManager: KillSwitchManager,
+        analyticsProvider: RemoteConfigAnalyticsProvider,
+    ) : this(
+        memoryCache = memoryCache,
+        dataStoreCache = dataStoreCache,
+        compositeProvider = compositeProvider,
+        securityValidator = securityValidator,
+        killSwitchManager = killSwitchManager,
+        analyticsProvider = analyticsProvider,
+        backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    )
 
     private val _state = MutableStateFlow<RemoteConfigState>(RemoteConfigState.Idle)
     override val state: StateFlow<RemoteConfigState> = _state.asStateFlow()
@@ -30,8 +51,8 @@ class DefaultRemoteConfigManager(
     private val inMemoryValues = java.util.concurrent.ConcurrentHashMap<String, Any>()
 
     private val refreshMutex = Mutex()
+    @Volatile
     private var lastFetchTime = 0L
-    private val REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000L // 6 Hours
 
     override suspend fun initialize() {
         compositeProvider.initialize()
@@ -80,19 +101,16 @@ class DefaultRemoteConfigManager(
             if (result.isSuccess) {
                 lastFetchTime = System.currentTimeMillis()
                 analyticsProvider.trackEvent(RemoteConfigEvent.REMOTE_CONFIG_FETCH_SUCCESS)
-                
+
                 memoryCache.clear()
+                inMemoryValues.clear()
                 _state.value = RemoteConfigState.Success
             } else {
                 handleFetchFailure(result.exceptionOrNull())
             }
-        } catch (e: kotlinx.coroutines.CancellationException) {
+        } catch (e: CancellationException) {
             throw e
-        } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-        throw e
-    } catch (e: Exception) {
+        } catch (e: Exception) {
             handleFetchFailure(e)
         }
     }
@@ -129,27 +147,40 @@ class DefaultRemoteConfigManager(
             return defaultValue
         }
 
-        if (localOverrides.containsKey(keyName)) {
+        val overrideValue = localOverrides[keyName]
+        if (overrideValue != null && isMatchingType(overrideValue, defaultValue)) {
             android.util.Log.d("CWT_PLATFORM", "Using local override for RemoteConfig key: $keyName")
-            return localOverrides[keyName] as T
+            return overrideValue as T
         }
 
         val cached = inMemoryValues[keyName]
-        if (cached != null) {
+        if (cached != null && isMatchingType(cached, defaultValue)) {
             analyticsProvider.trackEvent(RemoteConfigEvent.CACHE_HIT, mapOf("key" to keyName, "layer" to "FastMemory"))
             return cached as T
         }
 
-        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+        backgroundScope.launch {
             try {
                 getInternalValue(keyName, defaultValue)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                // Ignore
+                android.util.Log.w("CWT_PLATFORM", "Background cache warm failed for key: $keyName", e)
             }
         }
 
         return defaultValue
     }
+
+    private fun <T> isMatchingType(value: Any, defaultValue: T): Boolean =
+        when (defaultValue) {
+            is String -> value is String
+            is Boolean -> value is Boolean
+            is Int -> value is Int
+            is Long -> value is Long
+            is Double -> value is Double
+            else -> true
+        }
 
     @Suppress("UNCHECKED_CAST")
     private suspend fun <T> getInternalValue(keyName: String, defaultValue: T): T {
@@ -158,10 +189,11 @@ class DefaultRemoteConfigManager(
             return defaultValue
         }
 
-        if (localOverrides.containsKey(keyName)) {
+        val overrideValue = localOverrides[keyName]
+        if (overrideValue != null && isMatchingType(overrideValue, defaultValue)) {
             // Suppress standard telemetry for overrides to avoid polluting production data
             android.util.Log.d("CWT_PLATFORM", "Using local override for RemoteConfig key: $keyName")
-            return localOverrides[keyName] as T
+            return overrideValue as T
         }
 
         val memValue = readFromCacheInternal(memoryCache, keyName, defaultValue)
@@ -224,5 +256,9 @@ class DefaultRemoteConfigManager(
             is Double -> provider.getDouble(keyName) as T?
             else -> null
         }
+    }
+
+    companion object {
+        private const val REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000L // 6 Hours
     }
 }

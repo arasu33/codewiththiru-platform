@@ -63,8 +63,6 @@ internal class AnalyticsQueueMaintenance(
             }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
-        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-            throw e
         } catch (e: Exception) {
             Log.e("AnalyticsQueueMaintenance", "Error running maintenance", e)
         }

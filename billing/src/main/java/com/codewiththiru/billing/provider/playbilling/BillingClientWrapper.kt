@@ -4,95 +4,121 @@ import android.content.Context
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingResult as PlayBillingResult
+import com.android.billingclient.api.PendingPurchasesParams
+import com.android.billingclient.api.Purchase
+import com.android.billingclient.api.PurchasesUpdatedListener
 import com.codewiththiru.billing.api.BillingError
 import com.codewiththiru.billing.api.BillingResult
 import com.codewiththiru.billing.api.BillingState
+import com.codewiththiru.billing.config.BillingConfig
 import com.codewiththiru.billing.config.RetryPolicy
+import com.codewiththiru.billing.fraud.ReceiptVerifier
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlin.coroutines.resume
-import kotlin.coroutines.suspendCoroutine
-
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
+import kotlin.math.pow
 
 class BillingClientWrapper(
     context: Context,
     private val connectionState: MutableStateFlow<BillingState>,
-    private val config: com.codewiththiru.billing.config.BillingConfig
+    private val config: BillingConfig,
 ) {
-    private val receiptVerifier = com.codewiththiru.billing.fraud.ReceiptVerifier(config.base64PublicKey)
+    private val appContext = context.applicationContext ?: context
+    private val receiptVerifier = ReceiptVerifier(config.base64PublicKey)
 
-    private val _purchases = MutableSharedFlow<List<com.android.billingclient.api.Purchase>>(extraBufferCapacity = 1)
+    private val _purchases = MutableSharedFlow<List<Purchase>>(extraBufferCapacity = 16)
     val purchases = _purchases.asSharedFlow()
 
-    private val purchasesUpdatedListener = com.android.billingclient.api.PurchasesUpdatedListener { result, purchasesList ->
-        if (result.responseCode == BillingClient.BillingResponseCode.OK && purchasesList != null) {
-            val validPurchases = purchasesList.filter { purchase ->
-                receiptVerifier.verifyReceipt(purchase.originalJson, purchase.signature)
-            }
-            _purchases.tryEmit(validPurchases)
-        } else {
-            // Error handled by connection state or another mechanism if needed
-            if (result.responseCode != BillingClient.BillingResponseCode.USER_CANCELED) {
+    private val purchasesUpdatedListener =
+        PurchasesUpdatedListener { result, purchasesList ->
+            if (result.responseCode == BillingClient.BillingResponseCode.OK && purchasesList != null) {
+                val validPurchases =
+                    purchasesList.filter { purchase ->
+                        receiptVerifier.verifyReceipt(purchase.originalJson, purchase.signature)
+                    }
+                if (validPurchases.isNotEmpty()) {
+                    _purchases.tryEmit(validPurchases)
+                } else if (purchasesList.isNotEmpty()) {
+                    connectionState.value =
+                        BillingState.Error(
+                            BillingError(
+                                BillingClient.BillingResponseCode.ERROR,
+                                "Purchase signature verification failed.",
+                            ),
+                        )
+                }
+            } else if (result.responseCode != BillingClient.BillingResponseCode.USER_CANCELED) {
                 connectionState.value = BillingState.Error(BillingError(result.responseCode, result.debugMessage))
             }
         }
-    }
 
-    private var billingClient: BillingClient = BillingClient.newBuilder(context)
-        .setListener(purchasesUpdatedListener)
-        .enablePendingPurchases(com.android.billingclient.api.PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
-        .build()
+    private var billingClient: BillingClient =
+        BillingClient
+            .newBuilder(appContext)
+            .setListener(purchasesUpdatedListener)
+            .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
+            .enableAutoServiceReconnection()
+            .build()
 
     suspend fun connectToPlayBilling(retryPolicy: RetryPolicy): BillingResult<Unit> {
-        return connectWithRetry(retryPolicy, 0)
-    }
+        var attempt = 0
+        while (true) {
+            if (billingClient.isReady) {
+                connectionState.value = BillingState.Connected
+                return BillingResult.Success(Unit)
+            }
 
-    private suspend fun connectWithRetry(retryPolicy: RetryPolicy, currentAttempt: Int): BillingResult<Unit> {
-        if (billingClient.isReady) {
-            connectionState.value = BillingState.Connected
-            return BillingResult.Success(Unit)
-        }
+            val result =
+                suspendCancellableCoroutine<PlayBillingResult> { continuation ->
+                    billingClient.startConnection(
+                        object : BillingClientStateListener {
+                            override fun onBillingSetupFinished(billingResult: PlayBillingResult) {
+                                if (continuation.isActive) {
+                                    continuation.resume(billingResult)
+                                }
+                            }
 
-        val result = kotlinx.coroutines.suspendCancellableCoroutine<PlayBillingResult> { continuation ->
-            billingClient.startConnection(object : BillingClientStateListener {
-                override fun onBillingSetupFinished(billingResult: PlayBillingResult) {
-                    if (continuation.isActive) {
-                        continuation.resume(billingResult)
+                            override fun onBillingServiceDisconnected() {
+                                connectionState.value = BillingState.Disconnected
+                            }
+                        },
+                    )
+
+                    continuation.invokeOnCancellation {
+                        disconnect()
                     }
                 }
 
-                override fun onBillingServiceDisconnected() {
-                    connectionState.value = BillingState.Disconnected
-                    // Disconnected - handled by ConnectionManager usually
-                }
-            })
-            
-            continuation.invokeOnCancellation {
-                disconnect()
+            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                connectionState.value = BillingState.Connected
+                return BillingResult.Success(Unit)
             }
-        }
 
-        if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-            connectionState.value = BillingState.Connected
-            return BillingResult.Success(Unit)
-        } else {
-            if (currentAttempt < retryPolicy.maxRetries) {
-                val delayMs = retryPolicy.initialDelayMs * Math.pow(retryPolicy.backoffMultiplier.toDouble(), currentAttempt.toDouble()).toLong()
-                delay(delayMs)
-                return connectWithRetry(retryPolicy, currentAttempt + 1)
-            } else {
+            if (attempt >= retryPolicy.maxRetries) {
                 val error = BillingError(result.responseCode, result.debugMessage)
                 connectionState.value = BillingState.Error(error)
                 return BillingResult.Failure(error)
             }
+
+            val exponent = attempt.coerceAtMost(MAX_BACKOFF_EXPONENT).toDouble()
+            val delayMs =
+                (retryPolicy.initialDelayMs * retryPolicy.backoffMultiplier.toDouble().pow(exponent))
+                    .toLong()
+                    .coerceAtMost(MAX_RETRY_DELAY_MS)
+            delay(delayMs)
+            attempt++
         }
     }
 
     fun disconnect() {
-        if (billingClient.isReady) {
-            billingClient.endConnection()
-        }
+        billingClient.endConnection()
+    }
+
+    companion object {
+        private const val MAX_BACKOFF_EXPONENT = 10
+        private const val MAX_RETRY_DELAY_MS = 60_000L
     }
 }

@@ -13,7 +13,6 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":core-android"))
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.security.crypto)
     implementation(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.junit)

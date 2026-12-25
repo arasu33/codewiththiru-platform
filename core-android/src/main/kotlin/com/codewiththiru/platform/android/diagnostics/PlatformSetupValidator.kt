@@ -146,7 +146,15 @@ object PlatformSetupValidator {
 
         val playStoreAvailable =
             try {
-                context.packageManager.getPackageInfo("com.android.vending", 0)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    context.packageManager.getPackageInfo(
+                        "com.android.vending",
+                        PackageManager.PackageInfoFlags.of(0L),
+                    )
+                } else {
+                    @Suppress("DEPRECATION")
+                    context.packageManager.getPackageInfo("com.android.vending", 0)
+                }
                 true
             } catch (_: PackageManager.NameNotFoundException) {
                 false

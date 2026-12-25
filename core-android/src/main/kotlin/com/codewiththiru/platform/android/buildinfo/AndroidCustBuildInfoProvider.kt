@@ -3,6 +3,7 @@ package com.codewiththiru.platform.android.buildinfo
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
 
 class AndroidCustBuildInfoProvider(
@@ -14,7 +15,15 @@ class AndroidCustBuildInfoProvider(
     private val packageInfo by lazy {
         @Suppress("SwallowedException")
         try {
-            appContext.packageManager.getPackageInfo(appContext.packageName, 0)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                appContext.packageManager.getPackageInfo(
+                    appContext.packageName,
+                    PackageManager.PackageInfoFlags.of(0L),
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                appContext.packageManager.getPackageInfo(appContext.packageName, 0)
+            }
         } catch (e: PackageManager.NameNotFoundException) {
             null
         }

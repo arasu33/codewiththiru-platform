@@ -1,6 +1,6 @@
 # Module Status & Inventory
 
-Current Platform Release: **v1.5.1**
+Current Platform Release: **v1.6.0**
 
 | Layer | Module | Status | Type | Description |
 |---|---|---|---|---|
