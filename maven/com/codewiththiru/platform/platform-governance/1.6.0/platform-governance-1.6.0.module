@@ -1,0 +1,124 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "platform-governance",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "platform-governance-1.6.0.aar",
+          "url": "platform-governance-1.6.0.aar",
+          "size": 63574,
+          "sha512": "1722c3a03a8b16dbd9daeceeca138c7ac7c49c41bed47872307fd9eabd80bcf7b5250d60a4b79f93966bc53b9547c83fadbb2033935b79498dabcb56d2ff8ad1",
+          "sha256": "87861205dc41c599cc7a2e5bd0d4932fa4f73f6399131cb72469d8f1e2589f23",
+          "sha1": "80cd4960538dc0653b6caa997e6f451bb0a27ec1",
+          "md5": "1661b89a7326c7f846e5332d7f7cd34d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "platform-governance-1.6.0.aar",
+          "url": "platform-governance-1.6.0.aar",
+          "size": 63574,
+          "sha512": "1722c3a03a8b16dbd9daeceeca138c7ac7c49c41bed47872307fd9eabd80bcf7b5250d60a4b79f93966bc53b9547c83fadbb2033935b79498dabcb56d2ff8ad1",
+          "sha256": "87861205dc41c599cc7a2e5bd0d4932fa4f73f6399131cb72469d8f1e2589f23",
+          "sha1": "80cd4960538dc0653b6caa997e6f451bb0a27ec1",
+          "md5": "1661b89a7326c7f846e5332d7f7cd34d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "platform-governance-1.6.0-sources.jar",
+          "url": "platform-governance-1.6.0-sources.jar",
+          "size": 8874,
+          "sha512": "db90d6d977c73dd907d6f19400e8c17ea15e78744721b15a3678430faa1032afbd015793f5aec7657ce2cec526bc433d783b60a26c57f27b93011a4978e4f460",
+          "sha256": "8c97b9974eb6d99adf59f477d41337231d3488180c4b8d1df87bccc9e69f67f9",
+          "sha1": "351c18dd868e8a86eda6e03ede89512fb175bda3",
+          "md5": "7d707ef5bd48b46dbaafa54bcfbbc5e2"
+        }
+      ]
+    }
+  ]
+}

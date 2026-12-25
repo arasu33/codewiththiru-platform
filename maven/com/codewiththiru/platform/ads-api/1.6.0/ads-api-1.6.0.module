@@ -1,0 +1,103 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "ads-api",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-api-1.6.0.jar",
+          "url": "ads-api-1.6.0.jar",
+          "size": 28867,
+          "sha512": "53a0fbdfeafbd4bf2049beebb469d7c5c413e415d098660e495728356b81feed69c0fd67a73b5ef7431ab54adeb368dffc76ab1af1eb66203cb9a1ba6c500d9d",
+          "sha256": "abb95496c0d5a7810213c031dff6263de40aa91824502d4089891f5f0ba162d2",
+          "sha1": "0451668ffd5757733e73d06800a4ab17fda60e3e",
+          "md5": "26a586474ba369a14925f915c2c85e61"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ads-api-1.6.0.jar",
+          "url": "ads-api-1.6.0.jar",
+          "size": 28867,
+          "sha512": "53a0fbdfeafbd4bf2049beebb469d7c5c413e415d098660e495728356b81feed69c0fd67a73b5ef7431ab54adeb368dffc76ab1af1eb66203cb9a1ba6c500d9d",
+          "sha256": "abb95496c0d5a7810213c031dff6263de40aa91824502d4089891f5f0ba162d2",
+          "sha1": "0451668ffd5757733e73d06800a4ab17fda60e3e",
+          "md5": "26a586474ba369a14925f915c2c85e61"
+        }
+      ]
+    }
+  ]
+}

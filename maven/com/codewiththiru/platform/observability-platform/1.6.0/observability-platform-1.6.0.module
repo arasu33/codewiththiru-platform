@@ -1,0 +1,138 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "observability-platform",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "observability-platform-1.6.0.aar",
+          "url": "observability-platform-1.6.0.aar",
+          "size": 73211,
+          "sha512": "d0dd7e37c513422514f82a589d153a2b9ada28fdc5086a7fe6fb854d777907c171aab28be16f9ce044f464926cbc37a716fab977f4cbe8d393c2d4876bb62f63",
+          "sha256": "38da05892da121d415ed1bb3423421754304349bef03a33e477760df1aa40c2a",
+          "sha1": "9becf6cda4b15e14f36d70aafd190097f47ab46b",
+          "md5": "225e7c9fb09d7b589756c359ddf3e70d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "analytics-api",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "androidx.work",
+          "module": "work-runtime-ktx",
+          "version": {
+            "requires": "2.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "observability-platform-1.6.0.aar",
+          "url": "observability-platform-1.6.0.aar",
+          "size": 73211,
+          "sha512": "d0dd7e37c513422514f82a589d153a2b9ada28fdc5086a7fe6fb854d777907c171aab28be16f9ce044f464926cbc37a716fab977f4cbe8d393c2d4876bb62f63",
+          "sha256": "38da05892da121d415ed1bb3423421754304349bef03a33e477760df1aa40c2a",
+          "sha1": "9becf6cda4b15e14f36d70aafd190097f47ab46b",
+          "md5": "225e7c9fb09d7b589756c359ddf3e70d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "observability-platform-1.6.0-sources.jar",
+          "url": "observability-platform-1.6.0-sources.jar",
+          "size": 9674,
+          "sha512": "deb812d5754c7cdd85fb70f45e6a30ddcb4c7d420e41635da6d661096406b1366bd8337357254f9d7a5017baec2bfda8308d742dc1627014bcf9c7bee70ff396",
+          "sha256": "3654d75b97c05c149164cb47f2b921725c70e5946d2cb9272d79e6c2024c2363",
+          "sha1": "2dbc8e23de08dcffb9c71f70498888f3a4980b74",
+          "md5": "14ee8681d01d6c3d841f2aa24b818aee"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "more-apps",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "more-apps-1.6.0.aar",
+          "url": "more-apps-1.6.0.aar",
+          "size": 80312,
+          "sha512": "60a7c048c907a5478cb1f63bf6c511f9a3cd7f393f10e5a451e406b66620b24aba0f059c90a248506756914ba2f2a1e4fb4c1e3c85b1b2fcd4e23af6288185d6",
+          "sha256": "af4496fe8dd413e3a4cf706cbf228b3d763781b4e1aa8a0e362422781bbc270f",
+          "sha1": "c77b5b47bf114a8daf2c2bfda361d478ccc0753d",
+          "md5": "e0645ccf33376687979731136be6aab2"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core-android",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "designsystem",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-compose",
+          "version": {
+            "requires": "2.11.1"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-ktx",
+          "version": {
+            "requires": "2.11.1"
+          }
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.09.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "more-apps-1.6.0.aar",
+          "url": "more-apps-1.6.0.aar",
+          "size": 80312,
+          "sha512": "60a7c048c907a5478cb1f63bf6c511f9a3cd7f393f10e5a451e406b66620b24aba0f059c90a248506756914ba2f2a1e4fb4c1e3c85b1b2fcd4e23af6288185d6",
+          "sha256": "af4496fe8dd413e3a4cf706cbf228b3d763781b4e1aa8a0e362422781bbc270f",
+          "sha1": "c77b5b47bf114a8daf2c2bfda361d478ccc0753d",
+          "md5": "e0645ccf33376687979731136be6aab2"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "more-apps-1.6.0-sources.jar",
+          "url": "more-apps-1.6.0-sources.jar",
+          "size": 16452,
+          "sha512": "665a5f8ae55b51e80612557c14f43e6f349a56f61a831eabd6045fbfb9d6716782726cad78f094b3d8722bf98a949315ebd7027d4ae48911de5ad10a74c5e4ad",
+          "sha256": "c9082ef78b61f87afc8c42bc47c4244bcfbe0142e23c2ee50e6327b38fb5031f",
+          "sha1": "c0d3f9a6de29a05d55c51cf7669bbac626f0eedb",
+          "md5": "6b3b3f27972490a1fb0ef60b7e3e8f44"
+        }
+      ]
+    }
+  ]
+}

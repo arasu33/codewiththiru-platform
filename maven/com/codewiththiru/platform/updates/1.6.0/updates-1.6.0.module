@@ -1,0 +1,153 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "updates",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "updates-1.6.0.aar",
+          "url": "updates-1.6.0.aar",
+          "size": 75351,
+          "sha512": "16659d528c7c3eec07a0e77d8fd80a16ac174310b8ae5e298fc002f124988117d3edd5f4fe360d98850ef988790955eac9409744825242f571eef0d3262e8fde",
+          "sha256": "3a60087272e3436526a3e4baf6483d7ce85fcf93f1de655363035f541f0d75c7",
+          "sha1": "243b5ef927fe5094661eda331d70d8a76b61b658",
+          "md5": "1bbd75bf6440a2be05f8ae92c02c3145"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core-android",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "designsystem",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.09.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "com.google.android.play",
+          "module": "app-update-ktx",
+          "version": {
+            "requires": "2.1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "updates-1.6.0.aar",
+          "url": "updates-1.6.0.aar",
+          "size": 75351,
+          "sha512": "16659d528c7c3eec07a0e77d8fd80a16ac174310b8ae5e298fc002f124988117d3edd5f4fe360d98850ef988790955eac9409744825242f571eef0d3262e8fde",
+          "sha256": "3a60087272e3436526a3e4baf6483d7ce85fcf93f1de655363035f541f0d75c7",
+          "sha1": "243b5ef927fe5094661eda331d70d8a76b61b658",
+          "md5": "1bbd75bf6440a2be05f8ae92c02c3145"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "updates-1.6.0-sources.jar",
+          "url": "updates-1.6.0-sources.jar",
+          "size": 15121,
+          "sha512": "eaf1c0d908a40a19553a658633df5e012fe41123cf2c1a1cca6c74f87358be319f8aefa263fe006612ea823e3f7cac6e84a39a4340b15b71aad55953e9ca5de0",
+          "sha256": "8a9989fc2334ef82329b250290f3f7a84213a3a75d2e53480c5821a8f5587850",
+          "sha1": "4db4783268a5d6ca3464864b05629a1291717aec",
+          "md5": "de4e520cf4fb162f4138cc2e34e6e07e"
+        }
+      ]
+    }
+  ]
+}

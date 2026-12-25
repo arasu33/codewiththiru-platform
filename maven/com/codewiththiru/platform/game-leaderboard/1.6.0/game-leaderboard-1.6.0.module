@@ -1,0 +1,166 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "game-leaderboard",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-common",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-save",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-sync",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-profile",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "game-leaderboard-1.6.0.jar",
+          "url": "game-leaderboard-1.6.0.jar",
+          "size": 43926,
+          "sha512": "037ca798952008fd310404596db15b65eddbae9993ea16f6df569336c7a57509147441cc7892fe09302a7f77796a111479fbe59aa68a2038c9d336987a4ffacd",
+          "sha256": "6d4be8ebd2184da61da4705e86c1b4c9930b9374bc321be7b639746702dad65b",
+          "sha1": "84876de8f4a493997a71544f522016add852c160",
+          "md5": "c7753c009161d86a576edefe4c8538e6"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-common",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-save",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-sync",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-profile",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "game-leaderboard-1.6.0.jar",
+          "url": "game-leaderboard-1.6.0.jar",
+          "size": 43926,
+          "sha512": "037ca798952008fd310404596db15b65eddbae9993ea16f6df569336c7a57509147441cc7892fe09302a7f77796a111479fbe59aa68a2038c9d336987a4ffacd",
+          "sha256": "6d4be8ebd2184da61da4705e86c1b4c9930b9374bc321be7b639746702dad65b",
+          "sha1": "84876de8f4a493997a71544f522016add852c160",
+          "md5": "c7753c009161d86a576edefe4c8538e6"
+        }
+      ]
+    }
+  ]
+}

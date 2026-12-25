@@ -1,0 +1,159 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "remote-config",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "remote-config-1.6.0.aar",
+          "url": "remote-config-1.6.0.aar",
+          "size": 189015,
+          "sha512": "0e1bcb7dec43dcc5a4dbb969eb8f3af5e422f75efa1b37e087b355f3a1ecc18421fa18840b8ca2d04de1c8d529754d5f57563ef1b5906d9211b2a0ed3537d780",
+          "sha256": "9d94a85e4a85e94251fe515978689c09b7e54656d556e3dbb4856faaf8e100b6",
+          "sha1": "d073b206098f1baae88b5443f7caff4c8e3f329e",
+          "md5": "31c73a78a27c34879e0da5131330a8a2"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "remote-config-api",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "analytics-api",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.google.firebase",
+          "module": "firebase-bom",
+          "version": {
+            "requires": "35.3.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.google.firebase",
+          "module": "firebase-config"
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "androidx.datastore",
+          "module": "datastore-preferences",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "remote-config-1.6.0.aar",
+          "url": "remote-config-1.6.0.aar",
+          "size": 189015,
+          "sha512": "0e1bcb7dec43dcc5a4dbb969eb8f3af5e422f75efa1b37e087b355f3a1ecc18421fa18840b8ca2d04de1c8d529754d5f57563ef1b5906d9211b2a0ed3537d780",
+          "sha256": "9d94a85e4a85e94251fe515978689c09b7e54656d556e3dbb4856faaf8e100b6",
+          "sha1": "d073b206098f1baae88b5443f7caff4c8e3f329e",
+          "md5": "31c73a78a27c34879e0da5131330a8a2"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "remote-config-1.6.0-sources.jar",
+          "url": "remote-config-1.6.0-sources.jar",
+          "size": 29685,
+          "sha512": "66ede40a23e5c5e8dd3a3b2a036ff31e3cbe2b2d782f5481e5ad560c52ad5431c3cfacdcc7be53e69da7521504005cfb636eb23b15b80783bb17cf3833ac8899",
+          "sha256": "b628606bd12a221948ea50814fe176856a11f92f9e50af56b3d1a8d8f21b7ebe",
+          "sha1": "ea38840db1d51768bc68110e371b1e3f784a8277",
+          "md5": "4636e2b076172a8d4334d5a5b5eac915"
+        }
+      ]
+    }
+  ]
+}

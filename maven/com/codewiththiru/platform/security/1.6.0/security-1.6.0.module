@@ -1,0 +1,124 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "security",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "security-1.6.0.aar",
+          "url": "security-1.6.0.aar",
+          "size": 15529,
+          "sha512": "d9d3bcf8a4b91df8dc06fbbecb33cb2638eec847382b5d0854e6b58207feed73a0b6dba4796eed7934ae168bc9ed815b1c215f3cefb089dfa1e004f675807416",
+          "sha256": "6b061f8d21ed807f5f5ac2610c69fae3f40cc91b3aa652ef72679a98a9ffe71b",
+          "sha1": "50a2ea34f6766aa35f9a9c5be3788ca016e9f47c",
+          "md5": "81b17a8fd8bb284b1162ace321bab6e7"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core-android",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "security-1.6.0.aar",
+          "url": "security-1.6.0.aar",
+          "size": 15529,
+          "sha512": "d9d3bcf8a4b91df8dc06fbbecb33cb2638eec847382b5d0854e6b58207feed73a0b6dba4796eed7934ae168bc9ed815b1c215f3cefb089dfa1e004f675807416",
+          "sha256": "6b061f8d21ed807f5f5ac2610c69fae3f40cc91b3aa652ef72679a98a9ffe71b",
+          "sha1": "50a2ea34f6766aa35f9a9c5be3788ca016e9f47c",
+          "md5": "81b17a8fd8bb284b1162ace321bab6e7"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "security-1.6.0-sources.jar",
+          "url": "security-1.6.0-sources.jar",
+          "size": 4334,
+          "sha512": "0d2bcd205011a17e5ce3bd3aa92d6ec5003bf0ab85a80493391e00c98d687468cd312418ba6381b6fcbbe001ef1cdc24223a8e46a6a75554a29e4fba298792f6",
+          "sha256": "abc1a9decae6040c13e75ddc36437143c8af148606fe40dd5a574d5d4536f9f0",
+          "sha1": "553badc58162acb5ffea75f575c2ae382616f7d9",
+          "md5": "f570101ac1a6a9b78b1993f87d91247c"
+        }
+      ]
+    }
+  ]
+}

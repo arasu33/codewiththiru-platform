@@ -1,0 +1,124 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "game-save",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-common",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "game-save-1.6.0.jar",
+          "url": "game-save-1.6.0.jar",
+          "size": 55365,
+          "sha512": "5e182da4d7c6b23fb28bfaf658c8c4a5c51d873a0627bcff8c1943c503fbeae68a8f77372e5a2e126c915e5cd67bb720842e89cf592c04101e1debe2defef520",
+          "sha256": "11279655f227ea580e075db8950695104efd15eeeba8e9a97b77e0a0aef7a397",
+          "sha1": "630e64f3804a2d3139ac84384e1b0afa5a8a1e40",
+          "md5": "27462c55c002b7c99f7d993108d6f5da"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "game-common",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "game-save-1.6.0.jar",
+          "url": "game-save-1.6.0.jar",
+          "size": 55365,
+          "sha512": "5e182da4d7c6b23fb28bfaf658c8c4a5c51d873a0627bcff8c1943c503fbeae68a8f77372e5a2e126c915e5cd67bb720842e89cf592c04101e1debe2defef520",
+          "sha256": "11279655f227ea580e075db8950695104efd15eeeba8e9a97b77e0a0aef7a397",
+          "sha1": "630e64f3804a2d3139ac84384e1b0afa5a8a1e40",
+          "md5": "27462c55c002b7c99f7d993108d6f5da"
+        }
+      ]
+    }
+  ]
+}

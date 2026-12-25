@@ -1,0 +1,202 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "notifications",
+    "version": "1.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "notifications-1.6.0.aar",
+          "url": "notifications-1.6.0.aar",
+          "size": 174890,
+          "sha512": "fceead95eb62c7660da1c926ed5cd0eeb0581c8dd9a6412ebf05aed639821feebbe996be545b36bbbda7eb82172d6a9125c1a56f714b70d528f6aad81f4f816a",
+          "sha256": "97f5799fc8d8d60b82eb4844ee5f43e46a10f43049efc7a9a73704cc7515ab4a",
+          "sha1": "6a4cb36d28da3626c5b277db3450d461aefe5a68",
+          "md5": "fe0210826810c6ec601ae2c03b4c4e5b"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "notifications-api",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "analytics-api",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "remote-config-api",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "designsystem",
+          "version": {
+            "requires": "1.6.0"
+          }
+        },
+        {
+          "group": "com.google.firebase",
+          "module": "firebase-bom",
+          "version": {
+            "requires": "35.3.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "com.google.firebase",
+          "module": "firebase-messaging"
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.09.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "androidx.work",
+          "module": "work-runtime-ktx",
+          "version": {
+            "requires": "2.12.0"
+          }
+        },
+        {
+          "group": "androidx.datastore",
+          "module": "datastore-preferences",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "notifications-1.6.0.aar",
+          "url": "notifications-1.6.0.aar",
+          "size": 174890,
+          "sha512": "fceead95eb62c7660da1c926ed5cd0eeb0581c8dd9a6412ebf05aed639821feebbe996be545b36bbbda7eb82172d6a9125c1a56f714b70d528f6aad81f4f816a",
+          "sha256": "97f5799fc8d8d60b82eb4844ee5f43e46a10f43049efc7a9a73704cc7515ab4a",
+          "sha1": "6a4cb36d28da3626c5b277db3450d461aefe5a68",
+          "md5": "fe0210826810c6ec601ae2c03b4c4e5b"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "notifications-1.6.0-sources.jar",
+          "url": "notifications-1.6.0-sources.jar",
+          "size": 32114,
+          "sha512": "05233d23df6f72a58198dda464ca4de1758464879857a20603811252c1d75ba3cc8cc4d4d22983a1bc29653179e897dd537a49c047a6d1b7410c8a761fdcefc6",
+          "sha256": "8519e5187733d37f5511b192cb1a638e5affbc045f3c666a032ea0304076f811",
+          "sha1": "ddf8af06cec870e3e15ef5bf2953d8883f98a30e",
+          "md5": "710c6fcd02598a901007b84fee344880"
+        }
+      ]
+    }
+  ]
+}
