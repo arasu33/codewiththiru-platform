@@ -16,7 +16,7 @@ The foundational orchestration engine and multi-app showcase harness for the Cod
 
 ```kotlin
 dependencies {
-    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.0"))
+    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.1"))
     implementation("com.codewiththiru.platform:platform-framework")
 }
 ```

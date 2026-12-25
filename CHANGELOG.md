@@ -2,6 +2,15 @@
 
 All notable changes to the CodeWithThiru Platform SDK will be documented in this file.
 
+## [1.6.1] - 2026-12-25
+
+### Added
+- **`EncryptedPrefsMigration` (`:core-android`)**: One-time, zero-dependency migration helper that copies legacy `androidx.security:security-crypto` `EncryptedSharedPreferences` entries into `KeystoreEncryptedStore` via optional classpath reflection or an injectable `legacyPrefsProvider` (idempotent sentinel, skips Tink keyset metadata, preserves existing keys, deletes legacy XML, soft-fails cleanly).
+
+### Changed
+- **Collision-free storage backing file**: `KeystoreEncryptedStore` writes to `"${prefsName}_v2"` by default and triggers lazy one-time legacy migration before first access.
+- **Dokka `1.9.20` → `2.3.0` (DGPv2)**: Migrated all 16 `tasks.dokkaHtml` blocks to the `dokka { dokkaPublications.html { ... } }` DSL.
+
 ## [1.6.0] - 2026-12-25
 
 ### Added

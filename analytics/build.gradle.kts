@@ -36,8 +36,10 @@ android {
     namespace = "com.codewiththiru.platform.analytics"
 }
 
-tasks.dokkaHtml {
-    outputDirectory.set(layout.buildDirectory.dir("dokka"))
+dokka {
+    dokkaPublications.html {
+        outputDirectory.set(layout.buildDirectory.dir("dokka"))
+    }
 }
 
 // JaCoCo test coverage setup for Android

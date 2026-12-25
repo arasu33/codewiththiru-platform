@@ -22,7 +22,7 @@ Add to your app's `AndroidManifest.xml`:
 ### 3. Gradle Dependency (`build.gradle.kts`)
 ```kotlin
 dependencies {
-    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.0"))
+    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.1"))
     implementation("com.codewiththiru.platform:updates")
 }
 ```

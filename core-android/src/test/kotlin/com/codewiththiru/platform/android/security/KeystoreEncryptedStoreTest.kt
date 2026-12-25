@@ -32,6 +32,7 @@ class KeystoreEncryptedStoreTest {
                 context = context,
                 prefsName = PREFS_NAME,
                 keyProvider = { secretKey },
+                migrateLegacyEncryptedPrefs = false,
             )
     }
 

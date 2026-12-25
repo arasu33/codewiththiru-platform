@@ -28,7 +28,7 @@ Next, include the required dependencies in your app-level `build.gradle.kts`:
 ```kotlin
 dependencies {
     // Platform BOM (aligns versions)
-    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.0"))
+    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.1"))
     
     // Core Platform
     implementation("com.codewiththiru.platform:core")

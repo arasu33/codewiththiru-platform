@@ -14,7 +14,7 @@ This module contains **zero implementation dependencies** (no AdMob, Play Servic
 
 ```kotlin
 dependencies {
-    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.0"))
+    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.1"))
     implementation("com.codewiththiru.platform:ads-api")
 }
 ```
