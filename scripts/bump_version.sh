@@ -60,7 +60,7 @@ rm -f "$PROPERTIES_FILE.bak"
 
 # Update README.md
 if [ -f "$README_FILE" ]; then
-  sed -i.bak -E "s/## Version: v[0-9]+\.[0-9]+\.[0-9]+/## Version: v$NEW_VERSION/" "$README_FILE"
+  sed -i.bak -E "s/badge\/version-[0-9]+\.[0-9]+\.[0-9]+/badge\/version-$NEW_VERSION/" "$README_FILE"
   sed -i.bak -E "s/platform-bom:[0-9]+\.[0-9]+\.[0-9]+/platform-bom:$NEW_VERSION/" "$README_FILE"
   rm -f "$README_FILE.bak"
 fi

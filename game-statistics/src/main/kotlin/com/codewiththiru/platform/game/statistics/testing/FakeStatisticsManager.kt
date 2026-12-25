@@ -39,11 +39,11 @@ class FakeStatisticsManager : StatisticsManager {
         scope: StatisticsProfileScope,
     ): StateFlow<StatisticsProfile> {
         val key = "${gameId}_${scope.name}"
-        if (!profileFlows.containsKey(key)) {
-            val initial = profiles[key] ?: StatisticsProfile(gameId, scope, 0L, null)
-            profileFlows[key] = MutableStateFlow(initial)
-        }
-        return profileFlows[key]!!.asStateFlow()
+        return profileFlows
+            .getOrPut(key) {
+                val initial = profiles[key] ?: StatisticsProfile(gameId, scope, 0L, null)
+                MutableStateFlow(initial)
+            }.asStateFlow()
     }
 
     override suspend fun resetStatistics(

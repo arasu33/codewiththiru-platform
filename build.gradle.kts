@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.compose.compiler) apply false
     alias(libs.plugins.dependency.analysis)
     alias(libs.plugins.binary.compatibility.validator)
-    id("com.github.ben-manes.versions") version "0.51.0"
+    alias(libs.plugins.ben.manes.versions)
 }
 
 allprojects {
@@ -78,13 +78,17 @@ fun bumpVersion(type: String) {
     println("Bumped to Version: $versionName ($versionCode)")
 }
 
-val hookSource = file("scripts/pre-commit")
-val hookTarget = file(".git/hooks/pre-commit")
-if (hookSource.exists() && file(".git").exists()) {
-    try {
-        hookSource.copyTo(hookTarget, overwrite = true)
-        hookTarget.setExecutable(true, false)
-    } catch (e: Exception) {
-        println("Could not install git hooks: ${e.message}")
+tasks.register("installGitHooks") {
+    description = "Installs repository git hooks from scripts/pre-commit into .git/hooks/pre-commit"
+    group = "build setup"
+    notCompatibleWithConfigurationCache("Copies git hook file into .git/hooks")
+    doLast {
+        val hookSource = file("scripts/pre-commit")
+        val hookTarget = file(".git/hooks/pre-commit")
+        if (hookSource.exists() && file(".git").exists()) {
+            hookSource.copyTo(hookTarget, overwrite = true)
+            hookTarget.setExecutable(true, false)
+            println("Installed git pre-commit hook.")
+        }
     }
 }

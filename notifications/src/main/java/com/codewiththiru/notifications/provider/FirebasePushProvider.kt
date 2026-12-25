@@ -8,11 +8,7 @@ class FirebasePushProvider : PushNotificationProvider {
     private val firebaseMessaging: FirebaseMessaging? by lazy {
         try {
             FirebaseMessaging.getInstance()
-        } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-        throw e
-    } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
             android.util.Log.e("CWT_PLATFORM", "Firebase Messaging is not initialized.", e)
             null
         }
@@ -28,11 +24,7 @@ class FirebasePushProvider : PushNotificationProvider {
         for (attempt in 0 until maxRetries) {
             try {
                 return block()
-            } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-        throw e
-    } catch (e: Exception) {
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
                 lastException = e
                 if (attempt < maxRetries - 1) {
                     kotlinx.coroutines.delay(currentDelay)
@@ -48,11 +40,7 @@ class FirebasePushProvider : PushNotificationProvider {
         return try {
             withRetry { fcm.subscribeToTopic(topic).await() }
             true
-        } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-        throw e
-    } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
             false
         }
     }
@@ -62,11 +50,7 @@ class FirebasePushProvider : PushNotificationProvider {
         return try {
             withRetry { fcm.unsubscribeFromTopic(topic).await() }
             true
-        } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-        throw e
-    } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
             false
         }
     }
@@ -75,11 +59,7 @@ class FirebasePushProvider : PushNotificationProvider {
         val fcm = firebaseMessaging ?: return null
         return try {
             withRetry { fcm.token.await() }
-        } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-        throw e
-    } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
             null
         }
     }
@@ -88,11 +68,7 @@ class FirebasePushProvider : PushNotificationProvider {
         val fcm = firebaseMessaging ?: return
         try {
             fcm.deleteToken()
-        } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-        throw e
-    } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
             android.util.Log.e("CWT_PLATFORM", "Failed to delete Firebase push token", e)
         }
     }

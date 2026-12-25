@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.android.library)
+    id("codewiththiru.android-library")
     id("codewiththiru.publishing")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.compose.compiler)
@@ -7,38 +7,9 @@ plugins {
 
 android {
     namespace = "com.codewiththiru.ads"
-    compileSdk = 37
 
-    defaultConfig {
-        minSdk = 24
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-    
-    defaultConfig {
-        consumerProguardFiles("proguard-rules.pro")
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    
     buildFeatures {
         compose = true
-    }
-    
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.11"
     }
 }
 

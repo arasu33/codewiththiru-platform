@@ -3,6 +3,7 @@ package com.codewiththiru.notifications.deepLink
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 
 interface NotificationRouter {
     fun route(context: Context, deepLink: String)
@@ -18,12 +19,8 @@ class DeepLinkManager : NotificationRouter {
             }
         try {
             context.startActivity(intent)
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            throw e
-        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-            throw e
         } catch (e: Exception) {
-            // Log analytics failure
+            Log.w("DeepLinkManager", "Failed to route deep link: $deepLink", e)
         }
     }
 }
@@ -38,7 +35,8 @@ object DeepLinkValidator {
     ): Boolean {
         if (deepLink.isNullOrBlank()) return false
         val uri = Uri.parse(deepLink)
-        val schemes = customSchemes ?: allowedSchemes
-        return uri.scheme != null && uri.scheme!!.lowercase() in schemes
+        val scheme = uri.scheme?.lowercase() ?: return false
+        val schemes = (customSchemes ?: allowedSchemes).mapTo(mutableSetOf()) { it.lowercase() }
+        return scheme in schemes
     }
 }

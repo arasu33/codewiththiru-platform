@@ -1,90 +1,63 @@
 package com.codewiththiru.security.storage
 
 import android.content.Context
-import android.content.SharedPreferences
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
+import com.codewiththiru.platform.android.security.KeystoreEncryptedStore
 
 /**
- * Production-ready implementation of [SecureStorage] backed by [EncryptedSharedPreferences]
- * with hardware-backed AES-256 GCM key encryption.
+ * Production-ready implementation of [SecureStorage] backed by Android Keystore
+ * AES-256-GCM encryption via [KeystoreEncryptedStore] (replacing deprecated `EncryptedSharedPreferences`).
  */
 class EncryptedSecureStorage(
     context: Context,
     fileName: String = DEFAULT_PREFS_NAME,
 ) : SecureStorage {
-    private val masterKey: MasterKey =
-        MasterKey
-            .Builder(context)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
-
-    private val sharedPreferences: SharedPreferences =
-        EncryptedSharedPreferences.create(
-            context,
-            fileName,
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-        )
+    private val store = KeystoreEncryptedStore(context, prefsName = fileName)
 
     override fun putString(
         key: String,
         value: String,
-    ) {
-        sharedPreferences.edit().putString(key, value).apply()
-    }
+    ) = store.putString(key, value)
 
     override fun getString(
         key: String,
         defaultValue: String?,
-    ): String? = sharedPreferences.getString(key, defaultValue)
+    ): String? = store.getString(key, defaultValue)
 
     override fun putBoolean(
         key: String,
         value: Boolean,
-    ) {
-        sharedPreferences.edit().putBoolean(key, value).apply()
-    }
+    ) = store.putBoolean(key, value)
 
     override fun getBoolean(
         key: String,
         defaultValue: Boolean,
-    ): Boolean = sharedPreferences.getBoolean(key, defaultValue)
+    ): Boolean = store.getBoolean(key, defaultValue)
 
     override fun putInt(
         key: String,
         value: Int,
-    ) {
-        sharedPreferences.edit().putInt(key, value).apply()
-    }
+    ) = store.putInt(key, value)
 
     override fun getInt(
         key: String,
         defaultValue: Int,
-    ): Int = sharedPreferences.getInt(key, defaultValue)
+    ): Int = store.getInt(key, defaultValue)
 
     override fun putLong(
         key: String,
         value: Long,
-    ) {
-        sharedPreferences.edit().putLong(key, value).apply()
-    }
+    ) = store.putLong(key, value)
 
     override fun getLong(
         key: String,
         defaultValue: Long,
-    ): Long = sharedPreferences.getLong(key, defaultValue)
+    ): Long = store.getLong(key, defaultValue)
 
-    override fun remove(key: String) {
-        sharedPreferences.edit().remove(key).apply()
-    }
+    override fun remove(key: String) = store.remove(key)
 
-    override fun clear() {
-        sharedPreferences.edit().clear().apply()
-    }
+    override fun clear() = store.clear()
 
-    override fun contains(key: String): Boolean = sharedPreferences.contains(key)
+    override fun contains(key: String): Boolean = store.contains(key)
 
     companion object {
         const val DEFAULT_PREFS_NAME = "cwt_encrypted_prefs"

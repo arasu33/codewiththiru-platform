@@ -2,63 +2,88 @@ package com.codewiththiru.ads.provider.admob
 
 import android.app.Activity
 import android.content.Context
-import com.codewiththiru.ads.api.AdsEnvironment
+import android.content.pm.PackageManager
+import android.os.Build
+import android.util.Log
 import com.codewiththiru.ads.api.AdType
+import com.codewiththiru.ads.api.AdsEnvironment
 import com.codewiththiru.ads.config.AdsConfig
 import com.codewiththiru.ads.provider.AdLoadResult
 import com.codewiththiru.ads.provider.AdShowResult
 import com.codewiththiru.ads.provider.AdsProvider
-import com.codewiththiru.ads.provider.admob.loader.*
+import com.codewiththiru.ads.provider.admob.loader.AdMobAppOpenLoader
+import com.codewiththiru.ads.provider.admob.loader.AdMobBannerLoader
+import com.codewiththiru.ads.provider.admob.loader.AdMobInterstitialLoader
+import com.codewiththiru.ads.provider.admob.loader.AdMobNativeLoader
+import com.codewiththiru.ads.provider.admob.loader.AdMobRewardedInterstitialLoader
+import com.codewiththiru.ads.provider.admob.loader.AdMobRewardedLoader
+import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.MobileAds
-import com.google.android.gms.ads.RequestConfiguration
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 
 /**
  * AdMob implementation of [AdsProvider]. Orchestrates loading and showing via specific format loaders.
  */
 class AdMobAdsProvider(
-    private val context: Context,
+    context: Context,
     private val environment: AdsEnvironment,
-    private val config: AdsConfig
+    private val config: AdsConfig,
 ) : AdsProvider {
-
-    private val interstitialLoader = AdMobInterstitialLoader(context)
-    private val rewardedLoader = AdMobRewardedLoader(context)
-    private val appOpenLoader = AdMobAppOpenLoader(context)
-    private val bannerLoader = AdMobBannerLoader(context)
-    private val nativeLoader = AdMobNativeLoader(context)
-    private val rewardedInterstitialLoader = AdMobRewardedInterstitialLoader(context)
+    private val appContext = context.applicationContext ?: context
+    private val interstitialLoader = AdMobInterstitialLoader(appContext)
+    private val rewardedLoader = AdMobRewardedLoader(appContext)
+    private val appOpenLoader = AdMobAppOpenLoader(appContext)
+    private val bannerLoader = AdMobBannerLoader(appContext)
+    private val nativeLoader = AdMobNativeLoader(appContext)
+    private val rewardedInterstitialLoader = AdMobRewardedInterstitialLoader(appContext)
 
     override suspend fun initialize() {
         try {
-            val appInfo = context.packageManager.getApplicationInfo(
-                context.packageName,
-                android.content.pm.PackageManager.GET_META_DATA
-            )
+            val appInfo =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    appContext.packageManager.getApplicationInfo(
+                        appContext.packageName,
+                        PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong()),
+                    )
+                } else {
+                    @Suppress("DEPRECATION")
+                    appContext.packageManager.getApplicationInfo(
+                        appContext.packageName,
+                        PackageManager.GET_META_DATA,
+                    )
+                }
             val appId = appInfo.metaData?.getString("com.google.android.gms.ads.APPLICATION_ID")
             if (appId.isNullOrEmpty()) {
-                android.util.Log.e(
+                Log.e(
                     "CWT_PLATFORM",
-                    "AdMob initialization skipped: 'com.google.android.gms.ads.APPLICATION_ID' metadata tag is missing or empty in AndroidManifest.xml"
+                    "AdMob initialization skipped: 'com.google.android.gms.ads.APPLICATION_ID' metadata tag is missing or empty in AndroidManifest.xml",
                 )
                 return
             }
 
             if (environment.isTestEnvironment || config.testMode) {
-                val requestConfiguration = RequestConfiguration.Builder()
-                    .setTestDeviceIds(listOf(com.google.android.gms.ads.AdRequest.DEVICE_ID_EMULATOR))
-                    .build()
+                val requestConfiguration =
+                    MobileAds
+                        .getRequestConfiguration()
+                        .toBuilder()
+                        .setTestDeviceIds(listOf(AdRequest.DEVICE_ID_EMULATOR))
+                        .build()
                 MobileAds.setRequestConfiguration(requestConfiguration)
             }
-            
-            MobileAds.initialize(context) { status ->
-                // Diagnostics can be collected from this status if needed
+
+            suspendCancellableCoroutine<Unit> { continuation ->
+                MobileAds.initialize(appContext) {
+                    if (continuation.isActive) {
+                        continuation.resume(Unit)
+                    }
+                }
             }
-        } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-        throw e
-    } catch (e: Exception) {
-            android.util.Log.e("CWT_PLATFORM", "Failed to initialize MobileAds SDK gracefully", e)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e("CWT_PLATFORM", "Failed to initialize MobileAds SDK gracefully", e)
         }
     }
 

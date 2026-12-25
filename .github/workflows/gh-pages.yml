@@ -8,6 +8,10 @@ on:
       - 'v*'
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -25,7 +29,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-          cache: 'gradle'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -52,9 +55,11 @@ jobs:
       - name: Stage Maven Artifacts into Site
         run: |
           mkdir -p site/maven
-          if [ -d "build/repo" ] && [ "$(ls -A build/repo 2>/dev/null)" ]; then
-            cp -r build/repo/* site/maven/
+          if [ ! -d "build/repo" ] || [ -z "$(ls -A build/repo 2>/dev/null)" ]; then
+            echo "Error: build/repo is empty; Maven publication failed."
+            exit 1
           fi
+          cp -r build/repo/* site/maven/
           touch site/.nojekyll
 
       - name: Deploy to GitHub Pages

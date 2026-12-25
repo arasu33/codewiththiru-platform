@@ -19,12 +19,10 @@ class FakeAchievementManager : AchievementManager {
 
     override fun observeAllProgress(): StateFlow<List<AchievementProgress>> = allProgressFlow.asStateFlow()
 
-    override fun observeProgress(achievementId: String): StateFlow<AchievementProgress?> {
-        if (!progressFlows.containsKey(achievementId)) {
-            progressFlows[achievementId] = MutableStateFlow(progresses[achievementId])
-        }
-        return progressFlows[achievementId]!!.asStateFlow()
-    }
+    override fun observeProgress(achievementId: String): StateFlow<AchievementProgress?> =
+        progressFlows
+            .getOrPut(achievementId) { MutableStateFlow(progresses[achievementId]) }
+            .asStateFlow()
 
     override suspend fun claimReward(achievementId: String): Boolean {
         // Fake implementation

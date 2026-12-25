@@ -18,7 +18,7 @@ An offline-first, provider-agnostic, enterprise-grade gamification engine poweri
 
 ```kotlin
 dependencies {
-    implementation(platform("com.codewiththiru.platform:platform-bom:1.5.1"))
+    implementation(platform("com.codewiththiru.platform:platform-bom:1.6.0"))
     implementation("com.codewiththiru.platform:gamification")
 }
 ```

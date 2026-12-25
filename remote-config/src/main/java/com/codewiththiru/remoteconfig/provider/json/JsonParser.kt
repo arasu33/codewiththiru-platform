@@ -22,11 +22,7 @@ class JsonParser {
                     value.jsonPrimitive.doubleOrNull != null -> configMap[key] = value.jsonPrimitive.doubleOrNull!!
                 }
             }
-        } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
-        throw e
-    } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
             // parsing error
         }
         return configMap

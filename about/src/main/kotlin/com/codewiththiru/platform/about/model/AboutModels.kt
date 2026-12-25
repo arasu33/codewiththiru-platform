@@ -54,9 +54,9 @@ data class AboutConfig private constructor(
             }
 
         fun build(): AboutConfig {
-            requireNotNull(appInfo) { "AppInfo must be provided" }
+            val requiredAppInfo = requireNotNull(appInfo) { "AppInfo must be provided" }
             return AboutConfig(
-                appInfo = appInfo!!,
+                appInfo = requiredAppInfo,
                 developerInfo = developerInfo,
                 deviceInfo = deviceInfo,
                 legalInfo = legalInfo,
