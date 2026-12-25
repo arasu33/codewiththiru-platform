@@ -1,0 +1,131 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "game-common",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "game-common-1.6.1.jar",
+          "url": "game-common-1.6.1.jar",
+          "size": 152354,
+          "sha512": "a3e6c64568f8c2e8f7d15c732f5f31a177eb7f440e2de07a6d22589ea07d6025053a149278430d52b7962e92492c92dba3139ef5c73506f68bac8e6b9cdee526",
+          "sha256": "d47b8a19a2229e8944c12198b8df770528a1fc77efde68f9afb07ffe91840319",
+          "sha1": "370ce95d59eb61d23ab1a9b27fb9cb2c15b988e9",
+          "md5": "5c451ff048663674dc092d6d45e388d9"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "analytics-api",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "ads-api",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "billing-api",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "remote-config-api",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "game-common-1.6.1.jar",
+          "url": "game-common-1.6.1.jar",
+          "size": 152354,
+          "sha512": "a3e6c64568f8c2e8f7d15c732f5f31a177eb7f440e2de07a6d22589ea07d6025053a149278430d52b7962e92492c92dba3139ef5c73506f68bac8e6b9cdee526",
+          "sha256": "d47b8a19a2229e8944c12198b8df770528a1fc77efde68f9afb07ffe91840319",
+          "sha1": "370ce95d59eb61d23ab1a9b27fb9cb2c15b988e9",
+          "md5": "5c451ff048663674dc092d6d45e388d9"
+        }
+      ]
+    }
+  ]
+}

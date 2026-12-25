@@ -1,0 +1,96 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "remote-config-api",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "remote-config-api-1.6.1.jar",
+          "url": "remote-config-api-1.6.1.jar",
+          "size": 29318,
+          "sha512": "95319d9ccbaa2f81d05f87a853a83bfdc18f8d042929464443fb12af660a5f1173278238b7ca577f44465ffadb931700859631a29ea6b6378a501e4faa9fd647",
+          "sha256": "2487733dbf56196e99218dfd4256bd522bd233d8d45836934c3e81f644d7c96c",
+          "sha1": "ba6a16888fd3c622067603e34122a456c1a1e405",
+          "md5": "ea0080dd7c3c9a79ac4eb0202708eda4"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "remote-config-api-1.6.1.jar",
+          "url": "remote-config-api-1.6.1.jar",
+          "size": 29318,
+          "sha512": "95319d9ccbaa2f81d05f87a853a83bfdc18f8d042929464443fb12af660a5f1173278238b7ca577f44465ffadb931700859631a29ea6b6378a501e4faa9fd647",
+          "sha256": "2487733dbf56196e99218dfd4256bd522bd233d8d45836934c3e81f644d7c96c",
+          "sha1": "ba6a16888fd3c622067603e34122a456c1a1e405",
+          "md5": "ea0080dd7c3c9a79ac4eb0202708eda4"
+        }
+      ]
+    }
+  ]
+}

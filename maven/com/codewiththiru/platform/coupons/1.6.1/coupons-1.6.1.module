@@ -1,0 +1,160 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "coupons",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coupons-1.6.1.aar",
+          "url": "coupons-1.6.1.aar",
+          "size": 130688,
+          "sha512": "8e371ba6f2aa058c12793ef081adc7c7f816f57ffc563a0502082b318ce72e205553996cf02bc13b0ee61efc1c3fd2f796e757d6d78027d4a27f79c69e28535d",
+          "sha256": "17f47299c5602d9e19926baf3993627ee0dd41d5fea02e9c673723771dedc09a",
+          "sha1": "18c05fef63f3b485e9f141cfd5900761c35f4d6a",
+          "md5": "e85257cb62660eb6eb5bfac7fef78e0d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core-android",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "designsystem",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-compose",
+          "version": {
+            "requires": "2.11.1"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-ktx",
+          "version": {
+            "requires": "2.11.1"
+          }
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.09.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coupons-1.6.1.aar",
+          "url": "coupons-1.6.1.aar",
+          "size": 130688,
+          "sha512": "8e371ba6f2aa058c12793ef081adc7c7f816f57ffc563a0502082b318ce72e205553996cf02bc13b0ee61efc1c3fd2f796e757d6d78027d4a27f79c69e28535d",
+          "sha256": "17f47299c5602d9e19926baf3993627ee0dd41d5fea02e9c673723771dedc09a",
+          "sha1": "18c05fef63f3b485e9f141cfd5900761c35f4d6a",
+          "md5": "e85257cb62660eb6eb5bfac7fef78e0d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "coupons-1.6.1-sources.jar",
+          "url": "coupons-1.6.1-sources.jar",
+          "size": 24803,
+          "sha512": "f6a1ffe7106248d9d39321118b1ca803d7d6f35b25594d58e4eb962092d13dadb89863af026248334ef3d5df938972c276d856454dc8ba27aec025cda908cacb",
+          "sha256": "825e6d0072737df7bace6354804b824c195c07e481ddf89789ff27513d394d2d",
+          "sha1": "5cdb275ff553cfc18088038a1cf7596d768c9d67",
+          "md5": "f1837c7e002155ae102d3ec28c4f43bd"
+        }
+      ]
+    }
+  ]
+}

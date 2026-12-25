@@ -1,0 +1,167 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "feedback",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "feedback-1.6.1.aar",
+          "url": "feedback-1.6.1.aar",
+          "size": 154933,
+          "sha512": "b0b3663b6b70ef53114627ea0fb2a605b4a9bf2c52991c4e8100d4ce668e44ab4d3a3b43c694cc99e872fa87f238389b5e02b24e6a6ebfa2959edc807fbb93b5",
+          "sha256": "a0f1e8dd98af39ab65fc6af38aa6b9164a7cf4871f604a44adc495c02fc97327",
+          "sha1": "d6b0b63e3a46b9e4281f4d2f9733064b0dece0d3",
+          "md5": "6168a452cb347bdb38dcaba7746ed950"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core-android",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "designsystem",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.09.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "androidx.datastore",
+          "module": "datastore-preferences",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-compose",
+          "version": {
+            "requires": "2.11.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "feedback-1.6.1.aar",
+          "url": "feedback-1.6.1.aar",
+          "size": 154933,
+          "sha512": "b0b3663b6b70ef53114627ea0fb2a605b4a9bf2c52991c4e8100d4ce668e44ab4d3a3b43c694cc99e872fa87f238389b5e02b24e6a6ebfa2959edc807fbb93b5",
+          "sha256": "a0f1e8dd98af39ab65fc6af38aa6b9164a7cf4871f604a44adc495c02fc97327",
+          "sha1": "d6b0b63e3a46b9e4281f4d2f9733064b0dece0d3",
+          "md5": "6168a452cb347bdb38dcaba7746ed950"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "feedback-1.6.1-sources.jar",
+          "url": "feedback-1.6.1-sources.jar",
+          "size": 15855,
+          "sha512": "2da33b56e073a15ae97be7d44ad64b64756730c9b15d371d90bd972fb0acd5813b34ebe15203c8a61df0dcb1d529ee51c7a3932abf851e8f952f24133954adf3",
+          "sha256": "24c9d6d5c15d886e1e7f2044d1b37d2c5bd758ea74e787a1174ece1b687c9b91",
+          "sha1": "48f72430f1389444512eb3999cd8ad44a734c047",
+          "md5": "744aaedc53c82dc4e88cc5334400e8cb"
+        }
+      ]
+    }
+  ]
+}

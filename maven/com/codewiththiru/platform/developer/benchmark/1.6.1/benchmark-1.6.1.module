@@ -1,0 +1,103 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform.developer",
+    "module": "benchmark",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform.developer",
+          "module": "game-testing",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "benchmark-1.6.1.jar",
+          "url": "benchmark-1.6.1.jar",
+          "size": 2521,
+          "sha512": "56c7aa97f594c385c60eee85552bb50df551479c45e02513f6502fbb8a76cf0c139e794ad09d9beae580a76f1afba7644f20656a57bf08095f35b72b00797f1b",
+          "sha256": "9ab2221519399d426ff2c225645f9735c3e7b902b0804c132513c77beac60916",
+          "sha1": "be194902e6cca23cd338d6175f465c2633c73c1a",
+          "md5": "37326262ef90198fa626c098133d01b1"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform.developer",
+          "module": "game-testing",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "benchmark-1.6.1.jar",
+          "url": "benchmark-1.6.1.jar",
+          "size": 2521,
+          "sha512": "56c7aa97f594c385c60eee85552bb50df551479c45e02513f6502fbb8a76cf0c139e794ad09d9beae580a76f1afba7644f20656a57bf08095f35b72b00797f1b",
+          "sha256": "9ab2221519399d426ff2c225645f9735c3e7b902b0804c132513c77beac60916",
+          "sha1": "be194902e6cca23cd338d6175f465c2633c73c1a",
+          "md5": "37326262ef90198fa626c098133d01b1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "developer-platform",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "developer-platform-1.6.1.aar",
+          "url": "developer-platform-1.6.1.aar",
+          "size": 75040,
+          "sha512": "2cac15cc9dadc2612a305cd2f07bd3dfea5a8b837a3ec44fa2014505b8d7aed05b301de7def770ba596c960f86225e922b06501cc9cec04a0f66007685dac284",
+          "sha256": "ee321b56a9bf269bd132cbc8033f1937f5442eb504272ce687b894ca2e901672",
+          "sha1": "09f6acf4f465ce9497e4bc7574a7a570a580e731",
+          "md5": "6bbbe86544f0167517466575b0c9b9a5"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "analytics-api",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "ai-platform",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "observability-platform",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "platform-governance",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "security-platform",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "developer-platform-1.6.1.aar",
+          "url": "developer-platform-1.6.1.aar",
+          "size": 75040,
+          "sha512": "2cac15cc9dadc2612a305cd2f07bd3dfea5a8b837a3ec44fa2014505b8d7aed05b301de7def770ba596c960f86225e922b06501cc9cec04a0f66007685dac284",
+          "sha256": "ee321b56a9bf269bd132cbc8033f1937f5442eb504272ce687b894ca2e901672",
+          "sha1": "09f6acf4f465ce9497e4bc7574a7a570a580e731",
+          "md5": "6bbbe86544f0167517466575b0c9b9a5"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "developer-platform-1.6.1-sources.jar",
+          "url": "developer-platform-1.6.1-sources.jar",
+          "size": 19327,
+          "sha512": "dac45ba6b8fc425d109ae04fa88341d8d6c091eaec075a2ce4b415160a043a66c908ad275f773b8a9e8f1d1603c94adac57888d5ea6172f05f7b110e9412dd79",
+          "sha256": "9956ad856e7011b9774220018d8b95b0d207cc1703ae9b081f337dc304c2094b",
+          "sha1": "66e8bb3a59db39a3f951bb8f17b9f7a0b44cea5b",
+          "md5": "0ffe7d8c8d2bd28f2857c5cd5c519bd7"
+        }
+      ]
+    }
+  ]
+}

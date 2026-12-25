@@ -1,0 +1,138 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "ai-native-platform",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ai-native-platform-1.6.1.aar",
+          "url": "ai-native-platform-1.6.1.aar",
+          "size": 52338,
+          "sha512": "d78b5bd2790dcb095f0051b13882286d8a7f5a9ccc108908912402b52fce4effbe175fe8d9e157922865bc0dfbce6d64a2d51076ba25c7cda61f13d79bbffe62",
+          "sha256": "45e40bfc9d00d9e2d95273d24d98ce0b33d28ddbcbc6c3c253bc0829a22b633b",
+          "sha1": "221d973598dbae5b0c0692c351bdb3352e78973f",
+          "md5": "b1d87c31bd47268920abb0943902ae9e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "analytics",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "ai-platform",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.13.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ai-native-platform-1.6.1.aar",
+          "url": "ai-native-platform-1.6.1.aar",
+          "size": 52338,
+          "sha512": "d78b5bd2790dcb095f0051b13882286d8a7f5a9ccc108908912402b52fce4effbe175fe8d9e157922865bc0dfbce6d64a2d51076ba25c7cda61f13d79bbffe62",
+          "sha256": "45e40bfc9d00d9e2d95273d24d98ce0b33d28ddbcbc6c3c253bc0829a22b633b",
+          "sha1": "221d973598dbae5b0c0692c351bdb3352e78973f",
+          "md5": "b1d87c31bd47268920abb0943902ae9e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "ai-native-platform-1.6.1-sources.jar",
+          "url": "ai-native-platform-1.6.1-sources.jar",
+          "size": 8215,
+          "sha512": "3095bcbc44a89be1d829426c597caf63fda4da203b9d75bae96345461b714da18f2fdc90c390a23e63149fc85adb21e913f3283e5b17cdf8211d6432362b49c6",
+          "sha256": "3eb6e2f0cab334f09daea4d5cb8364ced518dc7fa739bcdb6aad0299842fde63",
+          "sha1": "ea83330f6faf0e3ab40dec7d0e04f048cdb000f9",
+          "md5": "b9dc6f36db6e9e52e1c812f62f46bdd8"
+        }
+      ]
+    }
+  ]
+}

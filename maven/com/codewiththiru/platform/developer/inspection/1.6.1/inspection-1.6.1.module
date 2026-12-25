@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform.developer",
+    "module": "inspection",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "inspection-1.6.1.jar",
+          "url": "inspection-1.6.1.jar",
+          "size": 2250,
+          "sha512": "b1ec73ef4814bd870124b6438474dd501758de6e0245ebbc12fb39435f418808ebab82196ee51cdf6588d2bf15c9b225769e126a3c4197cb2ff729ea2b381c94",
+          "sha256": "de2acb056f8dad902a8cda2e1d67b2128c2e77995f1d0873504652af3830ae2f",
+          "sha1": "d104247673d47ac01c7467f8a9c7d07a692ba8f8",
+          "md5": "375cdec541bb5ffa40214d79b8ab48a6"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "inspection-1.6.1.jar",
+          "url": "inspection-1.6.1.jar",
+          "size": 2250,
+          "sha512": "b1ec73ef4814bd870124b6438474dd501758de6e0245ebbc12fb39435f418808ebab82196ee51cdf6588d2bf15c9b225769e126a3c4197cb2ff729ea2b381c94",
+          "sha256": "de2acb056f8dad902a8cda2e1d67b2128c2e77995f1d0873504652af3830ae2f",
+          "sha1": "d104247673d47ac01c7467f8a9c7d07a692ba8f8",
+          "md5": "375cdec541bb5ffa40214d79b8ab48a6"
+        }
+      ]
+    }
+  ]
+}

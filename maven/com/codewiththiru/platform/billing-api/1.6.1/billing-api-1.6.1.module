@@ -1,0 +1,96 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "billing-api",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "billing-api-1.6.1.jar",
+          "url": "billing-api-1.6.1.jar",
+          "size": 14566,
+          "sha512": "e2dd4475a5eded8e5250afa0bafd617f881813cafffb141ca75ccb98d387e84d45d8df17cedc184c7138fcc548b1bd018673abb6418e9c1e0b05729c8af3c7e0",
+          "sha256": "85d4df4467a93bb14865ccfd2013fab7fbdd7a7301f8c0d41c237a7e1fd71b04",
+          "sha1": "954c5d3e1a7a03cd0386882a8c525ce5658cb675",
+          "md5": "c5eac7747ddb2d3a717d48bd878f3901"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "billing-api-1.6.1.jar",
+          "url": "billing-api-1.6.1.jar",
+          "size": 14566,
+          "sha512": "e2dd4475a5eded8e5250afa0bafd617f881813cafffb141ca75ccb98d387e84d45d8df17cedc184c7138fcc548b1bd018673abb6418e9c1e0b05729c8af3c7e0",
+          "sha256": "85d4df4467a93bb14865ccfd2013fab7fbdd7a7301f8c0d41c237a7e1fd71b04",
+          "sha1": "954c5d3e1a7a03cd0386882a8c525ce5658cb675",
+          "md5": "c5eac7747ddb2d3a717d48bd878f3901"
+        }
+      ]
+    }
+  ]
+}

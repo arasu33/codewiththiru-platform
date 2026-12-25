@@ -1,0 +1,160 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.codewiththiru.platform",
+    "module": "settings",
+    "version": "1.6.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "settings-1.6.1.aar",
+          "url": "settings-1.6.1.aar",
+          "size": 43447,
+          "sha512": "4ad646e817eec3ca47cddc56edfb2b56a9c28f46a5bd4b971094fb7c43435232de9758a6e6d22127ac0a3d6811dd11b90fda47375b0e7ba295eed46478f7c8a8",
+          "sha256": "4a514cb39fedb4bce69957928bb43d2a78ce7e8d0c9aac0e9487451c0c6c8636",
+          "sha1": "f3fe0021c0ab1e15b03f59951609298933b7f1cf",
+          "md5": "e684a53a492147d3ae004f0d3027f180"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "core-android",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "com.codewiththiru.platform",
+          "module": "designsystem",
+          "version": {
+            "requires": "1.6.1"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.20.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "androidx.datastore",
+          "module": "datastore-preferences",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.09.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-tooling-preview"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "settings-1.6.1.aar",
+          "url": "settings-1.6.1.aar",
+          "size": 43447,
+          "sha512": "4ad646e817eec3ca47cddc56edfb2b56a9c28f46a5bd4b971094fb7c43435232de9758a6e6d22127ac0a3d6811dd11b90fda47375b0e7ba295eed46478f7c8a8",
+          "sha256": "4a514cb39fedb4bce69957928bb43d2a78ce7e8d0c9aac0e9487451c0c6c8636",
+          "sha1": "f3fe0021c0ab1e15b03f59951609298933b7f1cf",
+          "md5": "e684a53a492147d3ae004f0d3027f180"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "settings-1.6.1-sources.jar",
+          "url": "settings-1.6.1-sources.jar",
+          "size": 4156,
+          "sha512": "6ff1788151ebe727ddb1a3257910cdf54deb4cc88115f7335b136561edf6735c133ad8cad9dd87a6c2b2aef5fa1dee8762d837cbedd99abdf3c09494d3e18d22",
+          "sha256": "39631f62fe1d1c395b4658af29c6ec3508d670796e16bec3dc23108ccb229b9a",
+          "sha1": "08f9319cebd1f11ceb1596c05d517d13445839f1",
+          "md5": "a6ac46ac13df5f4ae5d351b3ae550979"
+        }
+      ]
+    }
+  ]
+}
